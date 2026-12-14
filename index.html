@@ -226,6 +226,18 @@
             </div>
         </section>
     </div>
+<div class="container">
+    <section id="feedback" style="padding: 40px 0 60px;">
+        <h2 style="font-size: 1.8rem; font-weight: 500; margin-bottom: 10px;">Оставить заявку на урок</h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px;">Заполните форму, и я свяжусь с вами для подбора удобного времени</p>
+        <form onsubmit="alert('Спасибо! Ваша заявка отправлена.'); this.reset(); return false;" style="display: flex; flex-direction: column; gap: 14px; max-width: 500px;">
+            <input type="text" placeholder="Ваше имя" required style="padding: 14px 18px; border-radius: 16px; border: 1.5px solid var(--pink-pastel); font-family: inherit;">
+            <input type="email" placeholder="Ваш Email (обязательно с @)" required style="padding: 14px 18px; border-radius: 16px; border: 1.5px solid var(--pink-pastel); font-family: inherit;">
+            <textarea placeholder="Ваше сообщение (укажите класс ученика)" rows="4" required style="padding: 14px 18px; border-radius: 16px; border: 1.5px solid var(--pink-pastel); font-family: inherit;"></textarea>
+            <button type="submit" class="btn-filled" style="align-self: flex-start;">Отправить сообщение</button>
+        </form>
+    </section>
+</div>
 
     <footer id="contacts">
         <div class="container">
@@ -244,9 +256,11 @@
                 <div class="footer-col">
                     <h4>Контакты</h4>
                     <a href="tel:+79616890069">+7 (961) 689-00-69</a>
-                    <a href="https://wa.me/79616890069" target="_blank">Написать в WhatsApp</a>
-                    <p style="margin-top: 10px; opacity: 0.7;">Соболева Дарья • Репетитор</p>
+                    <a href="mailto:disoboleva27@gmail.com">disoboleva27@gmail.com</a>
+                    <a href="https://wa.me" target="_blank">Написать в WhatsApp</a>
+                    <p style="margin-top: 12px; opacity: 0.8;">© 2026 Соболева Дарья. Все права защищены.</p>
                 </div>
+
             </div>
         </div>
     </footer>
@@ -276,6 +290,10 @@
     <script>
         function openModal(id) { document.getElementById(id).classList.add('active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function openBoard(src) { document.getElementById('boardPreviewImg').src = src;
+    openModal('boardModal');
+}
+
     </script>
 </body>
 </html>
