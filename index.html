@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Соболева Дарья — Репетитор по математике</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --pink-light: #fdf0f3;
+            --pink-pastel: #f8d7df;
+            --pink-accent: #e58ea2;
+            --pink-dark: #c9627a;
+            --text-dark: #3a2e32;
+            --text-muted: #7a686e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-main); color: var(--text-dark); line-height: 1.5; overflow-x: hidden; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 25px 0; font-size: 0.9rem; border-bottom: 1px solid var(--pink-light); }
+        nav a { text-decoration: none; color: var(--text-muted); transition: 0.3s; font-weight: 500; }
+        nav a:hover { color: var(--pink-dark); }
+        .hero { padding: 30px 0 50px; }
+        .hero-banner { width: 100%; height: 360px; border-radius: 28px; overflow: hidden; position: relative; background: var(--pink-light); box-shadow: 0 12px 30px rgba(229, 142, 162, 0.2); }
+        .hero-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+        .hero-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(248, 215, 223, 0.15) 0%, rgba(229, 142, 162, 0.25) 100%); pointer-events: none; }
+        .hero-info { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 25px; flex-wrap: wrap; gap: 15px; }
+        .hero-title h1 { font-size: 2.3rem; font-weight: 600; color: var(--text-dark); }
+        .hero-role { text-align: right; color: var(--text-muted); font-size: 0.95rem; padding-top: 8px; }
+        .hero-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 20px; }
+        .btn-outline { display: inline-block; padding: 12px 32px; border: 1.5px solid var(--pink-accent); border-radius: 30px; color: var(--pink-dark); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.3s; background: #fff; cursor: pointer; }
+        .btn-outline:hover { background: var(--pink-accent); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(229, 142, 162, 0.35); }
+        .btn-filled { display: inline-block; padding: 12px 34px; background: var(--pink-accent); border: none; border-radius: 30px; color: #fff; text-decoration: none; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 18px rgba(229, 142, 162, 0.35); }
+        .btn-filled:hover { background: var(--pink-dark); transform: translateY(-2px); }
+        .handwritten { font-family: 'Caveat', cursive; font-size: 2rem; color: var(--pink-accent); line-height: 1.1; text-align: right; }
+        .reviews-section { padding: 40px 0 60px; }
+        .section-label { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 18px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 25px; }
+        .review-card { background: var(--pink-light); border-radius: 20px; padding: 20px; border: 1px solid var(--pink-pastel); cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .review-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(229, 142, 162, 0.25); }
+        .review-stars { color: #f5a623; font-size: 0.95rem; margin-bottom: 10px; font-weight: 600; }
+        .review-snippet { font-size: 0.9rem; color: var(--text-dark); margin-bottom: 14px; }
+        .review-more { font-size: 0.85rem; color: var(--pink-dark); font-weight: 500; }
+        .center-btn { text-align: center; margin-top: 25px; }
+        .services-wrapper { background: var(--pink-pastel); position: relative; padding: 70px 0 80px; margin: 30px 0; }
+        .wave-top, .wave-bottom { position: absolute; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+        .wave-top { top: -39px; }
+        .wave-bottom { bottom: -39px; }
+        .wave-top svg, .wave-bottom svg { display: block; width: calc(100% + 1.3px); height: 40px; }
+        .services-title { font-size: 1.8rem; font-weight: 500; margin-bottom: 40px; color: var(--text-dark); }
+        .services-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: center; }
+        .service-ticket { background: #fff; border-radius: 22px; padding: 28px 24px; box-shadow: 0 12px 28px rgba(180, 100, 120, 0.12); transition: 0.3s; position: relative; }
+        .service-ticket:nth-child(1) { transform: rotate(-2deg); }
+        .service-ticket:nth-child(2) { transform: rotate(2.5deg); margin-top: 20px; }
+        .service-ticket:nth-child(3) { transform: rotate(-1.5deg); }
+        .service-ticket:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
+        .ticket-badge { display: inline-block; border: 1px solid var(--pink-accent); color: var(--pink-dark); border-radius: 20px; padding: 5px 16px; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; }
+        .service-ticket ul { list-style: none; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+        .service-ticket ul li { margin-bottom: 8px; padding-left: 14px; position: relative; }
+        .service-ticket ul li::before { content: "•"; position: absolute; left: 0; color: var(--pink-accent); }
+        .ticket-price { font-weight: 600; color: var(--pink-dark); font-size: 1rem; border-top: 1px dashed var(--pink-pastel); padding-top: 12px; }
+        .about-section { padding: 70px 0; }
+        .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 45px; align-items: center; }
+        .about-photo-box { position: relative; }
+        .about-photo-box img { width: 100%; height: 380px; object-fit: cover; border-radius: 26px; box-shadow: 0 12px 30px rgba(229, 142, 162, 0.25); }
+        .about-text h2 { font-size: 1.9rem; font-weight: 500; margin-bottom: 20px; }
+        .about-text p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px; }
+        footer { background: var(--pink-pastel); padding: 50px 0 40px; margin-top: 30px; }
+        .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; align-items: start; }
+        .footer-col h4 { font-size: 0.9rem; color: var(--pink-dark); margin-bottom: 14px; font-weight: 600; }
+        .footer-col a, .footer-col p { display: block; font-size: 0.88rem; color: var(--text-dark); text-decoration: none; margin-bottom: 8px; }
+        .footer-col a:hover { color: var(--pink-dark); }
+        .tg-chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; padding: 10px 20px; border-radius: 16px; color: var(--pink-dark) !important; font-weight: 600; box-shadow: 0 4px 12px rgba(229, 142, 162, 0.2); }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(58, 46, 50, 0.65); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: #fff; border-radius: 26px; max-width: 520px; width: 100%; padding: 28px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .close-modal { position: absolute; top: 18px; right: 22px; font-size: 1.6rem; cursor: pointer; color: var(--text-muted); background: none; border: none; }
+        .modal-review-img { width: 100%; border-radius: 16px; margin-top: 15px; }
+        .modal-links { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        @media (max-width: 768px) {
+            .about-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero-banner { height: 240px; }
+            .handwritten { text-align: left; font-size: 1.6rem; }
+            .service-ticket:nth-child(n) { transform: none; margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="#top">главная</a>
+            <a href="#reviews">отзывы</a>
+            <a href="#services">услуги</a>
+            <a href="#about">обо мне</a>
+            <a href="#contacts">контакты</a>
+        </nav>
+
+        <section id="top" class="hero">
+            <div class="hero-banner">
+                <img src="hero.jpg" alt="Соболева Дарья">
+            </div>
+            <div class="hero-info">
+                <div class="hero-title">
+                    <h1>Соболева Дарья</h1>
+                </div>
+                <div class="hero-role">
+                    репетитор по математике<br>дошкольники и 1–7 классы
+                </div>
+            </div>
+            <div class="hero-bottom">
+                <button class="btn-outline" onclick="openModal('bookingModal')">Записаться —</button>
+                <div class="handwritten">Понятная математика<br>— ваш ключ к уверенности</div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="section-label">отзывы учеников и родителей</div>
+            <div class="reviews-grid">
+                <div class="review-card" onclick="openModal('reviewModal')">
+                    <div>
+                        <div class="review-stars">★★★★★ Светлана</div>
+                        <p class="review-snippet">«Великолепный репетитор. Прекрасная девушка, доходчиво объясняет. Спокойная, доброжелательная, терпеливая. Результат заметен практически с первого занятия.»</p>
+                    </div>
+                    <div class="review-more">Нажмите, чтобы открыть скриншот →</div>
+                </div>
+                <div class="review-card" onclick="openModal('reviewModal')">
+                    <div>
+                        <div class="review-stars">★★★★★ Сделка состоялась</div>
+                        <p class="review-snippet">«Моему ребёнку очень нравится с ней заниматься. Результат заметен практически с первого занятия. Рекомендую)))» — Репетитор по математике 1–7 класс</p>
+                    </div>
+                    <div class="review-more">Посмотреть оригинал отзыва →</div>
+                </div>
+            </div>
+            <div class="center-btn">
+                <button class="btn-filled" onclick="openModal('reviewModal')">смотреть отзывы</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="services" class="services-wrapper">
+        <div class="wave-top">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f8d7df"></path></svg>
+        </div>
+        <div class="container">
+            <h2 class="services-title">Услуги</h2>
+            <div class="services-cards">
+                <div class="service-ticket">
+                    <span class="ticket-badge">Дошкольники (5–7 лет)</span>
+                    <ul>
+                        <li>Знакомство с числами, составом числа и счётом в игровой форме</li>
+                        <li>Развитие логики, внимания и мышления на интерактивной доске</li>
+                        <li>Длительность: 45 минут</li>
+                    </ul>
+                    <div class="ticket-price">Стоимость: 400 руб.</div>
+                </div>
+                <div class="service-ticket">
+                    <span class="ticket-badge">Начальная школа (1–4 класс)</span>
+                    <ul>
+                        <li>Понятный разбор школьных тем и помощь с домашними заданиями</li>
+                        <li>Устранение пробелов без стресса и скучной зубрёжки</li>
+                        <li>Длительность: 45 минут</li>
+                    </ul>
+                    <div class="ticket-price">Стоимость: 400 руб.</div>
+                </div>
+                <div class="service-ticket">
+                    <span class="ticket-badge">Средняя школа (5–7 класс)</span>
+                    <ul>
+                        <li>Подготовка к контрольным работам, ВПР и разбор сложных тем</li>
+                        <li>Системное закрепление материала по алгебре и геометрии</li>
+                        <li>Длительность: 45 минут</li>
+                    </ul>
+                    <div class="ticket-price">Стоимость: 400 руб.</div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-bottom">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f8d7df"></path></svg>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="about" class="about-section">
+            <div class="about-grid">
+                <div class="about-photo-box">
+                    <img src="about.jpg" alt="Дарья Соболева">
+                </div>
+                <div class="about-text">
+                    <h2>Обо мне</h2>
+                    <p>Меня зовут Дарья, и я помогаю дошкольникам и ученикам 1–7 классов подружиться с математикой и поверить в свои силы.</p>
+                    <p>Моя философия — объяснять сложные правила простым, понятным языком. На занятиях царит спокойная и доброжелательная атмосфера, где ребёнок не боится ошибаться и задавать вопросы.</p>
+                    <p>Занятия проходят онлайн на удобной интерактивной доске — результат и уверенность в знаниях заметны уже с первых уроков.</p>
+                    <br>
+                    <button class="btn-outline" onclick="openModal('bookingModal')">Записаться на занятие —</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Написать в Telegram</h4>
+                    <a href="https://t.me" target="_blank" class="tg-chip">✈ @kidarisss</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Ссылки</h4>
+                    <a href="#top">Главная</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#services">Услуги</a>
+                    <a href="#about">Обо мне</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+79616890069">+7 (961) 689-00-69</a>
+                    <a href="https://wa.me" target="_blank">Написать в WhatsApp</a>
+                    <p style="margin-top: 10px; opacity: 0.7;">Соболева Дарья • Репетитор</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="reviewModal" class="modal" onclick="if(event.target.id==='reviewModal') closeModal('reviewModal')">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('reviewModal')">&times;</button>
+            <h3 style="margin-bottom: 8px; color: var(--pink-dark);">Отзывы родителей</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Реальный отзыв с Авито (оценка 5.0 ★★★★★)</p>
+            <img src="review1.jpg" alt="Отзыв Светланы" class="modal-review-img">
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal" onclick="if(event.target.id==='bookingModal') closeModal('bookingModal')">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('bookingModal')">&times;</button>
+            <h3 style="margin-bottom: 10px; color: var(--pink-dark);">Записаться на занятие</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">Стоимость любого занятия (дошкольники и 1–7 классы) — <strong>400 руб. / 45 минут</strong>.<br>Выберите удобный способ связи:</p>
+            <div class="modal-links">
+                <a href="https://t.me" target="_blank" class="btn-filled" style="text-align: center;">Написать в Telegram (@kidarisss)</a>
+                <a href="https://wa.me" target="_blank" class="btn-outline" style="text-align: center;">Написать в WhatsApp</a>
+                <a href="tel:+79616890069" class="btn-outline" style="text-align: center;">📞 +7 (961) 689-00-69</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+</html>
